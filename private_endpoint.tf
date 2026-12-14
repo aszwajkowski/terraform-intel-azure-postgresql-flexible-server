@@ -14,8 +14,8 @@ resource "azurerm_private_endpoint" "this_manage_private_dns_zone_group" {
   for_each = { for k, v in var.private_endpoints : k => v if v.private_dns_zone_group != null }
 
   name                          = coalesce(each.value.name, "pe-${var.db_server_name}")
-  resource_group_name           = coalesce(each.value.resource_group_name, data.azurerm_resource_group.rg.name)
-  location                      = coalesce(each.value.location, data.azurerm_resource_group.rg.location)
+  resource_group_name           = coalesce(each.value.resource_group_name, local.resource_group_name)
+  location                      = coalesce(each.value.location, local.location)
   subnet_id                     = each.value.subnet_id
   custom_network_interface_name = each.value.custom_network_interface_name
   tags                          = each.value.tags
@@ -48,8 +48,8 @@ resource "azurerm_private_endpoint" "this_unmanaged_private_dns_zone_group" {
   for_each = { for k, v in var.private_endpoints : k => v if v.private_dns_zone_group == null }
 
   name                          = coalesce(each.value.name, "pe-${var.db_server_name}")
-  resource_group_name           = coalesce(each.value.resource_group_name, data.azurerm_resource_group.rg.name)
-  location                      = coalesce(each.value.location, data.azurerm_resource_group.rg.location)
+  resource_group_name           = coalesce(each.value.resource_group_name, local.resource_group_name)
+  location                      = coalesce(each.value.location, local.location)
   subnet_id                     = each.value.subnet_id
   custom_network_interface_name = each.value.custom_network_interface_name
   tags                          = each.value.tags

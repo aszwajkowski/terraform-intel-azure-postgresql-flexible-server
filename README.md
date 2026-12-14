@@ -166,6 +166,7 @@ No modules.
 | <a name="input_db_timeouts"></a> [db\_timeouts](#input\_db\_timeouts) | Map of timeouts that can be adjusted when executing the module. This allows you to customize how long certain operations are allowed to take before being considered to have failed. | <pre>object({<br/>    create = optional(string, null)<br/>    delete = optional(string, null)<br/>    update = optional(string, null)<br/>    read   = optional(string, null)<br/>  })</pre> | <pre>{<br/>  "db_timeouts": {}<br/>}</pre> | no |
 | <a name="input_db_username"></a> [db\_username](#input\_db\_username) | Username for the master database user. | `string` | `"pgadmin"` | no |
 | <a name="input_db_zone"></a> [db\_zone](#input\_db\_zone) | Specifies the Availability Zone in which this Flexible Server should be located. Possible values are 1, 2 and 3. | `string` | `"2"` | no |
+| <a name="input_location"></a> [location](#input\_location) | Azure region of the server and its private endpoints. When set, the module skips the resource group lookup and uses resource\_group\_name and location as given. When null, the module reads both from the existing resource group. | `string` | `null` | no |
 | <a name="input_resource_group_name"></a> [resource\_group\_name](#input\_resource\_group\_name) | Existing Resource Group where resource will be created. | `string` | n/a | yes |
 | <a name="input_tags"></a> [tags](#input\_tags) | Tags to apply to the Database Server | `map(string)` | `{}` | no |
 

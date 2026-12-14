@@ -164,6 +164,12 @@ variable "resource_group_name" {
   type        = string
 }
 
+variable "location" {
+  description = "Azure region of the server and its private endpoints. When set, the module skips the resource group lookup and uses resource_group_name and location as given. When null, the module reads both from the existing resource group."
+  type        = string
+  default     = null
+}
+
 variable "db_password" {
   description = "Password for the master database user."
   type        = string

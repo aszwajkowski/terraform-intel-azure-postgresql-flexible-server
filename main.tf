@@ -19,16 +19,21 @@ locals {
   public_network_access_enabled = var.private_endpoints != null || (var.db_delegated_subnet_id != null && var.db_private_dns_zone_id != null) ? false : true
   
   role_definition_id_substring = "/providers/Microsoft.Authorization/roleDefinitions"
+
+  resource_group_name = var.location == null ? one(data.azurerm_resource_group.rg[*].name) : var.resource_group_name
+  location            = coalesce(var.location, one(data.azurerm_resource_group.rg[*].location))
 }
 
 data "azurerm_resource_group" "rg" {
+  count = var.location == null ? 1 : 0
+
   name = var.resource_group_name
 }
 
 resource "azurerm_postgresql_flexible_server" "postgres" {
   name                   = var.db_server_name
-  resource_group_name    = data.azurerm_resource_group.rg.name
-  location               = data.azurerm_resource_group.rg.location
+  resource_group_name    = local.resource_group_name
+  location               = local.location
   version                = var.db_engine_version
   administrator_login    = var.db_username
   administrator_password = var.db_password
